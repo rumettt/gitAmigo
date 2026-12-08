@@ -13,6 +13,10 @@ from gitamigo_service import GenerationError, GenerationResult
 
 
 class CliAdapterTests(unittest.TestCase):
+    @staticmethod
+    def cli_script():
+        return os.path.join(os.path.dirname(__file__), "contribute.py")
+
     def test_defaults_and_arguments_are_preserved(self):
         args = contribute.arguments([])
         self.assertEqual(args.max_commits, 10)
@@ -28,7 +32,7 @@ class CliAdapterTests(unittest.TestCase):
 
     def test_negative_days_before_keeps_legacy_exit_code_and_message(self):
         result = subprocess.run(
-            [sys.executable, "contribute.py", "--days_before=-1"],
+            [sys.executable, self.cli_script(), "--days_before=-1"],
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True,
         )
         self.assertEqual(result.returncode, 1)
@@ -36,7 +40,7 @@ class CliAdapterTests(unittest.TestCase):
 
     def test_negative_days_after_keeps_legacy_exit_code_and_message(self):
         result = subprocess.run(
-            [sys.executable, "contribute.py", "--days_after=-1"],
+            [sys.executable, self.cli_script(), "--days_after=-1"],
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True,
         )
         self.assertEqual(result.returncode, 1)
